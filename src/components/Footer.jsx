@@ -1,7 +1,7 @@
 
 const Footer = () => {
 
-    return <> <p>Pagina Realizada por Ramiro Cambre </p> </>
+    return <> <footer> <p>Pagina Realizada por Ramiro Cambre </p> </footer>  </>
   
 
 
