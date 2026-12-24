@@ -30,10 +30,50 @@ const Comics = () => {
       currentComics.filter((comic) => comic.id !== id),
     );
   };
+
+  const handleAdd = (event) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    const title = fields.get("title").trim();
+
+    if (!title) {
+      alert("Ingresá un título");
+      return;
+    }
+
+    const issueNumber = fields.get("issueNumber");
+
+    const alreadyExists = comics.some(
+      (comic) => Number(comic.issueNumber) === Number(issueNumber),
+    );
+
+    if (alreadyExists) {
+      alert(`Ya existe un cómic con el número ${issueNumber}.`);
+      return;
+    }
+
+    const newComic = {
+      id: crypto.randomUUID(),
+      title,
+      issueNumber: issueNumber,
+      onSaleDate: fields.get("onSaleDate"),
+    };
+
+    setComics((currentComics) =>
+      [...currentComics, newComic].sort(
+        (a, b) => Number(a.issueNumber) - Number(b.issueNumber),
+      ),
+    );
+
+    form.reset();
+  };
+
   return (
     <>
       <main>
-        <form>
+        <form onSubmit={handleAdd}>
           <label>
             Título
             <input name="title" type="text" required />
