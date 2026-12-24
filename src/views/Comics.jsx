@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 
 const Comics = () => {
   const [comics, setComics] = useState([]);
+  const [editingComic, setEditingComic] = useState(null);
 
   useEffect(() => {
     const fetchingComics = async () => {
@@ -31,22 +32,23 @@ const Comics = () => {
     );
   };
 
-  const handleAdd = (event) => {
+  const handleSave = (event) => {
     event.preventDefault();
 
     const form = event.currentTarget;
     const fields = new FormData(form);
     const title = fields.get("title").trim();
+    const issueNumber = fields.get("issueNumber");
 
     if (!title) {
       alert("Ingresá un título");
       return;
     }
 
-    const issueNumber = fields.get("issueNumber");
-
     const alreadyExists = comics.some(
-      (comic) => Number(comic.issueNumber) === Number(issueNumber),
+      (comic) =>
+        comic.id !== editingComic?.id &&
+        Number(comic.issueNumber) === Number(issueNumber),
     );
 
     if (alreadyExists) {
@@ -54,42 +56,68 @@ const Comics = () => {
       return;
     }
 
-    const newComic = {
-      id: crypto.randomUUID(),
+    const savedComic = {
+      ...editingComic,
+      id: editingComic?.id ?? crypto.randomUUID(),
       title,
-      issueNumber: issueNumber,
+      issueNumber,
       onSaleDate: fields.get("onSaleDate"),
     };
 
-    setComics((currentComics) =>
-      [...currentComics, newComic].sort(
+    setComics((currentComics) => {
+      const updatedComics = editingComic
+        ? currentComics.map((comic) =>
+            comic.id === savedComic.id ? savedComic : comic,
+          )
+        : [...currentComics, savedComic];
+
+      return updatedComics.sort(
         (a, b) => Number(a.issueNumber) - Number(b.issueNumber),
-      ),
-    );
+      );
+    });
 
     form.reset();
+    setEditingComic(null);
   };
 
   return (
     <>
       <main>
-        <form onSubmit={handleAdd}>
+        <form key={editingComic?.id ?? "new"} onSubmit={handleSave}>
           <label>
             Título
-            <input name="title" type="text" required />
+            <input
+              name="title"
+              type="text"
+              defaultValue={editingComic?.title ?? ""}
+              required
+            />
           </label>
 
           <label>
             Número
-            <input name="issueNumber" type="number" min="1" required />
+            <input
+              name="issueNumber"
+              type="number"
+              min="1"
+              defaultValue={editingComic?.issueNumber ?? ""}
+              required
+            />
           </label>
 
           <label>
             Fecha de publicación
-            <input name="onSaleDate" type="date" required />
+            <input
+              name="onSaleDate"
+              type="date"
+              required
+              defaultValue={editingComic?.onSaleDate?.slice(0, 10) ?? ""}
+            />
           </label>
 
-          <button type="submit">Agregar cómic</button>
+          <button type="submit">
+            {editingComic ? "Guardar cambios" : "Agregar cómic"}
+          </button>
         </form>
 
         <h1>Cómics de Spider-Man</h1>
@@ -106,6 +134,9 @@ const Comics = () => {
                   : "Sin fecha disponible"}
               </p>
               <button onClick={() => handleDelete(comic.id)}>Borrar</button>
+              <button type="button" onClick={() => setEditingComic(comic)}>
+                Editar
+              </button>
             </li>
           ))}
         </ul>
