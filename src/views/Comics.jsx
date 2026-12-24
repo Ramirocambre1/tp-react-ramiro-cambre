@@ -3,23 +3,30 @@ import { useState, useEffect } from "react";
 const Comics = () => {
   const [comics, setComics] = useState([]);
   const [editingComic, setEditingComic] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchingComics = async () => {
-      const response = await fetch(
-        "https://marvel.emreparker.com/v1/series/1987/issues?limit=500",
-        { method: "GET" },
-      );
-
-      if (response.ok) {
-        const data = await response.json();
-        const sortedComics = [...data.items].sort(
-          (a, b) => Number(a.issueNumber) - Number(b.issueNumber),
+      try {
+        const response = await fetch(
+          "https://marvel.emreparker.com/v1/series/1987/issues?limit=500",
+          { method: "GET" },
         );
 
-        setComics(sortedComics);
-      } else {
+        if (response.ok) {
+          const data = await response.json();
+          const sortedComics = [...data.items].sort(
+            (a, b) => Number(a.issueNumber) - Number(b.issueNumber),
+          );
+
+          setComics(sortedComics);
+        } else {
+          throw new Error(`La API respondió con el código ${response.status}`);
+        }
+      } catch {
         alert("Hubo un error al consultar la API");
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -115,10 +122,12 @@ const Comics = () => {
             />
           </label>
 
-          <button type="submit">
+          <button type="submit" disabled={loading}>
             {editingComic ? "Guardar cambios" : "Agregar cómic"}
           </button>
         </form>
+
+        {loading && <p role="status">Cargando cómics…</p>}
 
         <h1>Cómics de Spider-Man</h1>
 
