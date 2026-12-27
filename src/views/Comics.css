@@ -1,0 +1,161 @@
+.comics {
+  flex-grow: 1;
+  padding: 32px 24px;
+  background-color: #222;
+  color: white;
+}
+
+.comics-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.comics h1 {
+  margin: 0 0 24px;
+  font-size: 36px;
+}
+
+.comics-form,
+.comic-card {
+  padding: 16px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background-color: #2e2e2e;
+}
+
+.comics-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.comics-form label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.comics-form label:first-child {
+  flex: 2;
+}
+
+.comics-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 360px;
+  margin-bottom: 24px;
+  font-weight: bold;
+}
+
+.comics-form input,
+.comics-search input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #777;
+  border-radius: 6px;
+  background-color: #222;
+  color: white;
+  color-scheme: dark;
+  font: inherit;
+}
+
+.comics-search input {
+  background-color: #2e2e2e;
+  font-weight: normal;
+}
+
+.comics-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comic-card {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+
+.comic-card h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.comic-card p {
+  margin: 0 0 8px;
+  color: #ddd;
+  font-size: 14px;
+}
+
+.comics-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.comics button {
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background-color: #b91c32;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.comics button:hover {
+  background-color: #95182a;
+}
+
+.comics button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.comics .comics-delete {
+  border-color: #777;
+  background-color: transparent;
+}
+
+.comics .comics-delete:hover {
+  background-color: #444;
+}
+
+.comics-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (max-width: 700px) {
+  .comics {
+    padding: 24px 16px;
+  }
+
+  .comics h1 {
+    font-size: 28px;
+  }
+
+  .comics-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .comics-list {
+    grid-template-columns: 1fr;
+  }
+}
