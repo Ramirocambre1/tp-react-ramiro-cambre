@@ -1,0 +1,54 @@
+.about-us {
+  flex-grow: 1;
+  padding: 40px 24px;
+  background-color: #222;
+  color: white;
+}
+
+.about-us-content {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.about-us h1 {
+  margin: 0 0 24px;
+  font-size: 40px;
+}
+
+.about-us p {
+  margin: 0 0 20px;
+  color: #ddd;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.about-us .about-us-intro {
+  padding-left: 16px;
+  border-left: 4px solid #e03b4f;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.about-us strong {
+  color: #ff9aa7;
+}
+
+@media (max-width: 700px) {
+  .about-us {
+    padding: 24px 16px;
+  }
+
+  .about-us h1 {
+    font-size: 28px;
+  }
+
+  .about-us p {
+    font-size: 16px;
+  }
+
+  .about-us .about-us-intro {
+    font-size: 20px;
+  }
+}
