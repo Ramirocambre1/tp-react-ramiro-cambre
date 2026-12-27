@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { ComicCard } from "../components/ComicCard";
 import "./Comics.css";
 
 const COMICS_PER_PAGE = 20;
@@ -193,40 +194,14 @@ const Comics = () => {
         )}
 
         <ul className="comics-list" ref={comicsList} tabIndex={-1}>
+          {/* Mostramos una ficha por cada cómic de la página actual. */}
           {pageComics.map((comic) => (
-            <li key={comic.id} className="comic-card">
-              <h2>{comic.title}</h2>
-              <p>Número: {comic.issueNumber ?? "Sin número"}</p>
-              <p>
-                Fecha de publicación:{" "}
-                {comic.onSaleDate
-                  ? comic.onSaleDate.slice(0, 10)
-                  : "Sin fecha disponible"}
-              </p>
-              {comic.detailUrl && (
-                <a
-                  className="comics-link"
-                  href={comic.detailUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Ver en Marvel ${comic.title} (abre en otra pestaña)`}
-                >
-                  Ver en Marvel
-                </a>
-              )}
-              <div className="comics-actions">
-                <button type="button" onClick={() => setEditingComic(comic)}>
-                  Editar
-                </button>
-                <button
-                  className="comics-delete"
-                  type="button"
-                  onClick={() => handleDelete(comic.id)}
-                >
-                  Borrar
-                </button>
-              </div>
-            </li>
+            <ComicCard
+              key={comic.id}
+              comic={comic}
+              onEdit={setEditingComic}
+              onDelete={handleDelete}
+            />
           ))}
         </ul>
 
