@@ -25,6 +25,7 @@
 
 .comics-form {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   gap: 16px;
   margin-bottom: 24px;
@@ -35,10 +36,11 @@
   flex: 1;
   flex-direction: column;
   gap: 8px;
-  min-width: 0;
+  min-width: 140px;
 }
 
-.comics-form label:first-child {
+.comics-form label:first-child,
+.comics-form .comics-url {
   flex: 2;
 }
 
@@ -93,6 +95,13 @@
 .comic-card p {
   margin: 0 0 8px;
   color: #ddd;
+  font-size: 14px;
+}
+
+.comics-link {
+  align-self: flex-start;
+  margin-bottom: 8px;
+  color: #ff9aa7;
   font-size: 14px;
 }
 

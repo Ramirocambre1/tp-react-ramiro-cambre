@@ -98,6 +98,7 @@ const Comics = () => {
       title,
       issueNumber,
       onSaleDate: fields.get("onSaleDate"),
+      detailUrl: fields.get("detailUrl").trim(),
     };
 
     setComics((currentComics) => {
@@ -157,6 +158,18 @@ const Comics = () => {
             />
           </label>
 
+          <label className="comics-url">
+            Enlace de Marvel (opcional)
+            <input
+              name="detailUrl"
+              type="url"
+              pattern="https?://.+"
+              title="Ingresá un enlace que empiece con https:// o http://"
+              placeholder="https://www.marvel.com/…"
+              defaultValue={editingComic?.detailUrl ?? ""}
+            />
+          </label>
+
           <button type="submit" disabled={loading}>
             {editingComic ? "Guardar cambios" : "Agregar cómic"}
           </button>
@@ -190,6 +203,17 @@ const Comics = () => {
                   ? comic.onSaleDate.slice(0, 10)
                   : "Sin fecha disponible"}
               </p>
+              {comic.detailUrl && (
+                <a
+                  className="comics-link"
+                  href={comic.detailUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Ver en Marvel ${comic.title} (abre en otra pestaña)`}
+                >
+                  Ver en Marvel
+                </a>
+              )}
               <div className="comics-actions">
                 <button type="button" onClick={() => setEditingComic(comic)}>
                   Editar
