@@ -62,8 +62,13 @@
   cursor: pointer;
 }
 
-.contact-form button:hover {
+.contact-form button:hover:not(:disabled) {
   background-color: #95182a;
+}
+
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 @media (max-width: 700px) {
